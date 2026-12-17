@@ -1,0 +1,808 @@
+<!doctype html>
+<html lang="eu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HITZ PASA FINALA 2026</title>
+<style>
+:root{
+  --urdina:#1f6fe0; --berdea:#2fc25b; --gorria:#ef4444; --horia:#ffd23f;
+  --hondo-iluna:#040d2e;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  font-family:"Arial Rounded MT Bold","Helvetica Neue",Arial,sans-serif;
+  color:#fff;overflow:hidden;user-select:none;-webkit-user-select:none;
+  background:radial-gradient(ellipse at 50% 48%,#2160d6 0%,#0c2a7a 42%,#061748 70%,var(--hondo-iluna) 100%);
+}
+body::before{
+  content:"";position:fixed;inset:-60%;pointer-events:none;z-index:0;
+  background:repeating-conic-gradient(from 0deg,rgba(255,255,255,.055) 0deg 5deg,transparent 5deg 15deg);
+  animation:biratu 160s linear infinite;
+}
+body::after{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(circle at 50% 50%,transparent 40%,rgba(2,6,25,.65) 100%);
+}
+@keyframes biratu{to{transform:rotate(360deg)}}
+
+.pantaila{position:relative;z-index:1;height:100vh;height:100dvh}
+.ezkutuan{display:none!important}
+
+/* ---------- Logoa ---------- */
+.logoa{display:flex;gap:.35em;justify-content:center;flex-wrap:wrap;font-size:clamp(28px,6vw,64px)}
+.logoa span{
+  width:1.45em;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-weight:900;
+  background:radial-gradient(circle at 35% 30%,#8fd0ff 0%,#2a7be4 38%,#0f4bb8 76%,#0a3590 100%);
+  border:.07em solid #fff;box-shadow:0 0 .35em rgba(90,175,255,.7),inset 0 -.12em .2em rgba(0,0,0,.3);
+  text-shadow:0 .05em .08em rgba(0,0,0,.45);animation:logoJauzi 2.6s ease-in-out infinite;
+}
+.logoa span:nth-child(odd){animation-delay:.3s}
+.logoa .marra{background:none;border:none;box-shadow:none;width:.6em;animation:none}
+.logoa .b{background:radial-gradient(circle at 35% 30%,#b6f7c1 0%,#34c759 42%,#16943a 82%)}
+.logoa .g{background:radial-gradient(circle at 35% 30%,#ffc0c0 0%,#f04444 42%,#b01818 82%)}
+.logoa .finala{flex-basis:100%;text-align:center;font-size:.8em;line-height:1.1;letter-spacing:.12em;color:var(--horia);text-shadow:0 3px 14px rgba(0,0,0,.5)}
+@keyframes logoJauzi{50%{transform:translateY(-.08em)}}
+
+/* ---------- Konfigurazioa ---------- */
+#konfig{display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:28px;padding:24px 16px;overflow:auto}
+.txartela{
+  width:min(640px,100%);background:rgba(5,20,70,.72);border:2px solid rgba(140,200,255,.45);
+  border-radius:24px;padding:26px 28px;display:grid;gap:18px;backdrop-filter:blur(6px);
+  box-shadow:0 20px 60px rgba(0,0,0,.45);
+}
+.txartela h2{font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:#9fd0ff}
+.bikotea{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.eremua{display:grid;gap:6px;font-size:14px;color:#cfe6ff}
+.eremua input{
+  font:inherit;font-size:20px;font-weight:800;color:#fff;background:rgba(255,255,255,.08);
+  border:2px solid rgba(160,210,255,.5);border-radius:12px;padding:10px 12px;outline:none;text-transform:uppercase;
+}
+.eremua input:focus{border-color:var(--horia)}
+.denborak{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.denborak small{font-size:14px;color:#cfe6ff}
+.iraupena{display:flex;align-items:center;gap:8px;font-size:15px;color:#cfe6ff}
+.iraupena input{width:76px;text-align:center}
+.denborak button,.txip{
+  font:inherit;font-weight:800;color:#fff;cursor:pointer;border-radius:999px;
+  border:2px solid rgba(160,210,255,.5);background:rgba(255,255,255,.06);padding:8px 14px;font-size:16px;
+}
+.denborak button.aukeratua{background:var(--horia);color:#1d1600;border-color:var(--horia)}
+.txipak{display:flex;flex-wrap:wrap;gap:6px}
+.txip{width:42px;height:42px;padding:0;display:grid;place-items:center;font-size:18px;
+  background:radial-gradient(circle at 35% 30%,#8fd0ff 0%,#2a7be4 40%,#0f4bb8 85%);border-color:#fff}
+.txip.kanpoan{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.25);color:rgba(255,255,255,.35);text-decoration:line-through}
+.aukera{display:flex;align-items:center;gap:10px;font-size:15px;color:#cfe6ff;cursor:pointer}
+.aukera input{width:20px;height:20px;accent-color:var(--horia)}
+.botoi-nagusiak{display:flex;gap:12px;flex-wrap:wrap}
+.botoi-handia{
+  flex:1;font:inherit;font-size:22px;font-weight:900;letter-spacing:.06em;cursor:pointer;border:none;border-radius:16px;
+  padding:16px 20px;color:#1d1600;background:linear-gradient(#ffe270,#f5b700);box-shadow:0 6px 0 #a87a00,0 10px 25px rgba(0,0,0,.35);
+  text-transform:uppercase;transition:transform .1s;
+}
+.botoi-handia:active{transform:translateY(4px);box-shadow:0 2px 0 #a87a00}
+.botoi-handia.bigarrena{color:#fff;background:linear-gradient(#3d8bff,#1a5ad6);box-shadow:0 6px 0 #0e3a91,0 10px 25px rgba(0,0,0,.35)}
+.laguntza{font-size:13px;line-height:1.6;color:#a9c8ee}
+kbd{display:inline-block;min-width:1.7em;text-align:center;padding:1px 6px;border-radius:6px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);font-family:inherit;font-weight:800;color:#fff}
+
+/* ---------- Jokoa ---------- */
+#jokoa{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.markagailua{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:16px;padding:14px 20px 0}
+.markagailua .izenburua{text-align:center;line-height:1.15;font-size:clamp(14px,1.8vw,24px);font-weight:900;letter-spacing:.2em;color:#cfe6ff;text-shadow:0 0 12px rgba(120,190,255,.8)}
+.taldea{
+  display:flex;align-items:center;gap:14px;padding:8px 18px;border-radius:999px;
+  background:rgba(5,20,70,.6);border:2px solid rgba(140,200,255,.3);transition:all .3s;cursor:default;min-width:0;
+}
+.markagailua .taldea{width:100%;min-width:0;justify-content:space-between}
+.taldea:last-child{flex-direction:row-reverse}
+.taldea.aktiboa{border-color:var(--horia);background:rgba(255,210,63,.16);box-shadow:0 0 22px rgba(255,210,63,.45)}
+.taldea.klikagarria{cursor:pointer}
+.taldea .izena{font-size:clamp(14px,1.8vw,22px);font-weight:900;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.taldea .zenbakiak{display:flex;gap:8px;flex-shrink:0}
+.taldea .z{min-width:2.3em;text-align:center;padding:3px 8px;border-radius:999px;font-weight:900;font-size:clamp(13px,1.5vw,18px)}
+.taldea .z.zuzen{background:var(--berdea)}
+.taldea .z.oker{background:var(--gorria)}
+.taldea .z.denb{background:#fff;color:#0a2a7a}
+.taldea .amaituta{font-size:12px;letter-spacing:.1em;color:var(--horia);font-weight:900}
+
+.erdia{display:grid;place-items:center;min-height:0;padding:6px}
+.roskoa{position:relative;width:var(--S);height:var(--S);transition:transform .5s cubic-bezier(.3,1.4,.5,1),opacity .3s}
+.roskoa.aldatzen{transform:scale(.85) rotate(-25deg);opacity:0}
+
+.letra{
+  position:absolute;width:var(--d);height:var(--d);border-radius:50%;transform:translate(-50%,-50%);
+  display:grid;place-items:center;font-weight:900;font-size:var(--letra-px);color:#fff;cursor:pointer;
+  background:radial-gradient(circle at 35% 30%,#8fd0ff 0%,#2a7be4 38%,#0f4bb8 76%,#0a3590 100%);
+  border:calc(var(--S)*.0045) solid rgba(255,255,255,.95);
+  box-shadow:0 0 calc(var(--S)*.018) rgba(80,170,255,.65),inset 0 calc(var(--S)*-.006) calc(var(--S)*.01) rgba(0,0,0,.3);
+  text-shadow:0 2px 3px rgba(0,0,0,.45);
+  transition:transform .3s,background .35s,box-shadow .35s,color .35s;
+}
+.letra--zuzen{background:radial-gradient(circle at 35% 30%,#b6f7c1 0%,#34c759 42%,#16943a 82%);box-shadow:0 0 calc(var(--S)*.022) rgba(52,199,89,.85)}
+.letra--oker{background:radial-gradient(circle at 35% 30%,#ffc0c0 0%,#f04444 42%,#b01818 82%);box-shadow:0 0 calc(var(--S)*.022) rgba(240,68,68,.85)}
+.letra--unekoa{
+  z-index:2;color:#0a2a7a;text-shadow:none;
+  background:radial-gradient(circle at 35% 30%,#fff 0%,#d4ecff 35%,#6cb8ff 85%);
+  box-shadow:0 0 calc(var(--S)*.05) #a9dbff,0 0 calc(var(--S)*.02) #fff;
+  animation:taupada 1.1s ease-in-out infinite;
+}
+.geldi .letra--unekoa{animation:none;transform:translate(-50%,-50%) scale(1.22)}
+@keyframes taupada{0%,100%{transform:translate(-50%,-50%) scale(1.2)}50%{transform:translate(-50%,-50%) scale(1.34)}}
+.letra.pop{animation:pop .45s ease-out}
+@keyframes pop{0%{transform:translate(-50%,-50%) scale(1)}40%{transform:translate(-50%,-50%) scale(1.45)}100%{transform:translate(-50%,-50%) scale(1)}}
+
+.zentroa{
+  position:absolute;inset:19%;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:calc(var(--S)*.012);text-align:center;
+  background:radial-gradient(circle,rgba(8,28,95,.6) 0%,rgba(8,28,95,.25) 55%,transparent 72%);
+}
+.zentroa__taldea{font-size:calc(var(--S)*.042);font-weight:900;letter-spacing:.05em;color:var(--horia);text-transform:uppercase;
+  max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 0 14px rgba(255,210,63,.5)}
+.zentroa__letra{font-size:calc(var(--S)*.18);font-weight:900;line-height:.95;text-shadow:0 0 calc(var(--S)*.03) rgba(140,200,255,.9),0 4px 8px rgba(0,0,0,.4)}
+.zentroa__mota{
+  font:inherit;font-size:calc(var(--S)*.024);font-weight:900;letter-spacing:.12em;color:#cfe6ff;cursor:pointer;
+  background:rgba(255,255,255,.08);border:2px solid rgba(180,220,255,.5);border-radius:999px;padding:.35em 1em;
+}
+.zentroa__mota.badu{background:var(--horia);color:#1d1600;border-color:var(--horia)}
+.zentroa__datuak{display:flex;gap:calc(var(--S)*.05);margin-top:calc(var(--S)*.01)}
+.datua{display:flex;flex-direction:column;align-items:center;gap:calc(var(--S)*.008)}
+.datua small{font-size:calc(var(--S)*.019);letter-spacing:.14em;color:#a9c8ee;font-weight:800}
+.biribila{
+  width:calc(var(--S)*.135);height:calc(var(--S)*.135);border-radius:50%;display:grid;place-items:center;
+  font-size:calc(var(--S)*.06);font-weight:900;border:calc(var(--S)*.006) solid #fff;
+}
+.biribila.erlojua{background:radial-gradient(circle at 35% 30%,#ffffff 0%,#dbe9ff 50%,#a8c6f5 100%);color:#0a2a7a;box-shadow:0 0 20px rgba(255,255,255,.4)}
+.biribila.erlojua.luzea{letter-spacing:-.04em}
+.biribila.erlojua.luzea span{font-size:.76em}
+.biribila.erlojua.estua{background:radial-gradient(circle at 35% 30%,#ffc0c0 0%,#f04444 50%,#a01010 100%);color:#fff;animation:keinua .5s steps(2) infinite}
+.biribila.zuzenak{background:radial-gradient(circle at 35% 30%,#b6f7c1 0%,#34c759 50%,#16943a 100%);box-shadow:0 0 20px rgba(52,199,89,.5)}
+@keyframes keinua{50%{box-shadow:0 0 34px rgba(255,70,70,1)}}
+.zentroa__pausa{
+  font:inherit;font-size:calc(var(--S)*.026);font-weight:900;letter-spacing:.1em;cursor:pointer;
+  color:#1d1600;background:var(--horia);border:none;border-radius:999px;padding:.45em 1.2em;
+  box-shadow:0 0 24px rgba(255,210,63,.6);animation:arnasa 1.4s ease-in-out infinite;
+}
+@keyframes arnasa{50%{transform:scale(1.07)}}
+
+.kontrolak{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:12px;padding:6px 16px 16px}
+.kbotoia{
+  font:inherit;font-weight:900;letter-spacing:.05em;text-transform:uppercase;cursor:pointer;border:none;border-radius:16px;
+  color:#fff;font-size:clamp(15px,1.7vw,22px);padding:.65em 1.2em;display:flex;align-items:center;gap:.5em;
+  transition:transform .08s,filter .2s;
+}
+.kbotoia:active{transform:translateY(3px)}
+.kbotoia:disabled{filter:grayscale(1) brightness(.6);cursor:not-allowed}
+.kbotoia kbd{font-size:.65em;background:rgba(0,0,0,.2);border-color:rgba(255,255,255,.35)}
+.kb-hasi{background:linear-gradient(#ffe270,#f5b700);color:#1d1600;box-shadow:0 5px 0 #a87a00}
+.kb-hasi kbd{color:#1d1600;border-color:rgba(0,0,0,.25);background:rgba(255,255,255,.35)}
+.kb-zuzen{background:linear-gradient(#4fdc78,#1fa548);box-shadow:0 5px 0 #11702e;font-size:clamp(17px,2vw,26px)}
+.kb-oker{background:linear-gradient(#ff6b6b,#d22a2a);box-shadow:0 5px 0 #8a1414;font-size:clamp(17px,2vw,26px)}
+.kb-pasa{background:linear-gradient(#56a2ff,#1d5fd8);box-shadow:0 5px 0 #0e3a91;font-size:clamp(17px,2vw,26px)}
+.kb-txikia{background:rgba(255,255,255,.1);border:2px solid rgba(180,220,255,.35);font-size:clamp(13px,1.3vw,16px);padding:.6em .9em}
+
+/* ---------- Bannerra eta emaitzak ---------- */
+.bannerra{
+  position:fixed;inset:0;z-index:20;display:grid;place-items:center;pointer-events:none;
+}
+.bannerra__barra{
+  width:100%;padding:3vh 20px;text-align:center;
+  background:linear-gradient(90deg,transparent,rgba(255,210,63,.95) 15%,rgba(255,210,63,.95) 85%,transparent);
+  color:#1d1600;animation:bannerra 2.2s ease forwards;
+}
+.bannerra__barra small{display:block;font-size:clamp(14px,2vw,24px);font-weight:900;letter-spacing:.3em}
+.bannerra__barra b{display:block;font-size:clamp(36px,7vw,90px);font-weight:900;text-transform:uppercase;line-height:1.05}
+@keyframes bannerra{0%{transform:scaleY(0);opacity:0}12%{transform:scaleY(1);opacity:1}80%{opacity:1}100%{opacity:0}}
+
+.geruza{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:16px;background:rgba(2,8,30,.72);backdrop-filter:blur(4px)}
+.emaitzak{
+  width:min(760px,100%);background:linear-gradient(160deg,#0c2f8f,#061748);border:3px solid var(--horia);border-radius:28px;
+  padding:30px;text-align:center;display:grid;gap:22px;box-shadow:0 0 60px rgba(255,210,63,.35);animation:sartu .5s cubic-bezier(.3,1.4,.5,1)
+}
+@keyframes sartu{from{transform:scale(.7);opacity:0}}
+.emaitzak small{font-size:16px;letter-spacing:.3em;color:#9fd0ff;font-weight:900}
+.emaitzak h2{font-size:clamp(34px,6vw,64px);font-weight:900;text-transform:uppercase;color:var(--horia);text-shadow:0 0 22px rgba(255,210,63,.6);line-height:1.05}
+.emaitzak .taula{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.emaitza{background:rgba(255,255,255,.07);border:2px solid rgba(160,210,255,.35);border-radius:18px;padding:16px;display:grid;gap:10px}
+.emaitza.irabazlea{border-color:var(--horia);background:rgba(255,210,63,.12)}
+.emaitza .izena{font-size:22px;font-weight:900;text-transform:uppercase}
+.emaitza .zenb{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.emaitza .zenb span{padding:6px 12px;border-radius:999px;font-weight:900;font-size:18px}
+.emaitza .zenb .zu{background:var(--berdea)}
+.emaitza .zenb .ok{background:var(--gorria)}
+.emaitza .zenb .ga{background:rgba(255,255,255,.2)}
+.konfeti{position:fixed;top:-20px;width:12px;height:18px;z-index:31;pointer-events:none;animation:erori linear forwards}
+@keyframes erori{to{transform:translateY(110vh) rotate(720deg)}}
+
+@media (max-width:1000px){
+  .markagailua .izenburua{visibility:hidden;width:0;overflow:hidden}
+}
+@media (max-width:700px){
+  .bikotea,.emaitzak .taula{grid-template-columns:1fr}
+  .markagailua{grid-template-columns:1fr 1fr;padding:10px 10px 0}
+  .markagailua .izenburua{display:none}
+  .taldea{padding:6px 10px;gap:8px}
+  .kbotoia kbd{display:none}
+}
+@media (min-width:900px) and (max-height:1000px){
+  #konfig{gap:16px;padding:14px 16px}
+  #konfig .logoa{font-size:40px;align-items:center}
+  #konfig .logoa .finala{flex-basis:auto;margin-left:.5em;font-size:1em}
+  #konfig .txartela{width:min(860px,100%);padding:18px 26px;gap:12px}
+  #konfig .txip{width:36px;height:36px;font-size:16px}
+}
+@media (prefers-reduced-motion:reduce){
+  body::before,.logoa span,.letra--unekoa,.zentroa__pausa{animation:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ KONFIGURAZIOA ============ -->
+<section id="konfig" class="pantaila">
+  <div class="logoa" aria-label="HITZ PASA FINALA 2026">
+    <span>H</span><span class="b">I</span><span>T</span><span class="g">Z</span><span class="marra"></span><span>P</span><span class="b">A</span><span>S</span><span>A</span>
+    <strong class="finala">FINALA 2026</strong>
+  </div>
+
+  <div class="txartela">
+    <h2>Parte-hartzaileen izenak <span style="text-transform:none;letter-spacing:0;color:#7fa7d6">(sakatu aldatzeko)</span></h2>
+    <div class="bikotea">
+      <label class="eremua">1. roskoa<input id="izena0" placeholder="Idatzi izena" maxlength="22" autocomplete="off"></label>
+      <label class="eremua">2. roskoa<input id="izena1" placeholder="Idatzi izena" maxlength="22" autocomplete="off"></label>
+    </div>
+
+    <h2>Rosko bakoitzaren denbora</h2>
+    <div class="bikotea">
+      <div class="eremua">1. roskoa
+        <div class="iraupena">
+          <input id="min0" type="number" inputmode="numeric" min="0" max="59" step="1" aria-label="1. roskoa, minutuak"> min
+          <input id="seg0" type="number" inputmode="numeric" min="0" max="59" step="1" aria-label="1. roskoa, segundoak"> s
+        </div>
+      </div>
+      <div class="eremua">2. roskoa
+        <div class="iraupena">
+          <input id="min1" type="number" inputmode="numeric" min="0" max="59" step="1" aria-label="2. roskoa, minutuak"> min
+          <input id="seg1" type="number" inputmode="numeric" min="0" max="59" step="1" aria-label="2. roskoa, segundoak"> s
+        </div>
+      </div>
+    </div>
+    <div class="denborak" id="denborak"></div>
+
+    <h2>Roskoko letrak <span style="text-transform:none;letter-spacing:0;color:#7fa7d6">(sakatu bat kentzeko edo gehitzeko)</span></h2>
+    <div class="txipak" id="txipak"></div>
+
+    <label class="aukera"><input type="checkbox" id="soinua"> Soinuak</label>
+
+    <div class="botoi-nagusiak">
+      <button class="botoi-handia bigarrena ezkutuan" id="jarraitu">Partida jarraitu</button>
+      <button class="botoi-handia" id="hasiPartida">Partida berria</button>
+    </div>
+
+    <p class="laguntza">
+      <kbd>Zuriunea</kbd> erlojua martxan jarri / gelditu ·
+      <kbd>Z</kbd> zuzen · <kbd>X</kbd> oker · <kbd>C</kbd> pasa hitza ·
+      <kbd>D</kbd> desegin · <kbd>F</kbd> pantaila osoa.<br>
+      Zuzen erantzunez gero, talde berak jarraitzen du. Oker erantzun edo «pasa hitza» esanez gero, erlojua gelditu eta beste roskoa agertzen da.
+      Erlojua geldituta dagoenean, letra bat sakatuz haren kolorea zuzendu daiteke.
+    </p>
+  </div>
+</section>
+
+<!-- ============ JOKOA ============ -->
+<section id="jokoa" class="pantaila ezkutuan">
+  <header class="markagailua">
+    <div class="taldea" id="taldea0"></div>
+    <div class="izenburua">HITZ PASA<br>FINALA 2026</div>
+    <div class="taldea" id="taldea1"></div>
+  </header>
+
+  <main class="erdia" id="erdia">
+    <div class="roskoa" id="roskoa">
+      <div class="zentroa">
+        <div class="zentroa__taldea" id="zTaldea"></div>
+        <div class="zentroa__letra" id="zLetra"></div>
+        <button class="zentroa__mota" id="zMota" title="Sakatu aldatzeko">HASTEN DA</button>
+        <div class="zentroa__datuak">
+          <div class="datua"><div class="biribila erlojua" id="zDenbora">0</div><small>DENBORA</small></div>
+          <div class="datua"><div class="biribila zuzenak" id="zZuzenak">0</div><small>ZUZENAK</small></div>
+        </div>
+        <button class="zentroa__pausa" id="zPausa">▶ HASI</button>
+      </div>
+    </div>
+  </main>
+
+  <footer class="kontrolak">
+    <button class="kbotoia kb-hasi" id="bHasi">▶ Hasi <kbd>␣</kbd></button>
+    <button class="kbotoia kb-zuzen" id="bZuzen">✓ Zuzen <kbd>Z</kbd></button>
+    <button class="kbotoia kb-oker" id="bOker">✗ Oker <kbd>X</kbd></button>
+    <button class="kbotoia kb-pasa" id="bPasa">↻ Pasa hitza <kbd>C</kbd></button>
+    <button class="kbotoia kb-txikia" id="bDesegin" title="Desegin (D)">↶ Desegin</button>
+    <button class="kbotoia kb-txikia" id="bSoinua" title="Soinuak">🔊</button>
+    <button class="kbotoia kb-txikia" id="bPantaila" title="Pantaila osoa (F)">⛶</button>
+    <button class="kbotoia kb-txikia" id="bMenua" title="Konfigurazioa">☰</button>
+  </footer>
+</section>
+
+<div id="bannerra" class="bannerra ezkutuan"></div>
+<div id="geruza" class="geruza ezkutuan"></div>
+
+<script>
+'use strict'
+const LETRA_GUZTIAK = ['A','B','D','E','F','G','H','I','J','K','L','M','N','Ñ','O','P','R','S','T','U','X','Z']
+const DENBORAK = [90, 120, 150, 180, 210, 240, 300]
+const GAKOA = 'hitz-pasa-partida-v1'
+const $ = (s) => document.querySelector(s)
+
+const hasierakoa = () => ({
+  konfig: { izenak: ['1. TALDEA', '2. TALDEA'], denborak: [150, 150], letrak: [...LETRA_GUZTIAK], soinua: true },
+  fasea: 'konfig', roskoak: [], txanda: 0, ikusi: 0, martxan: false,
+})
+let S = (() => {
+  try {
+    const g = JSON.parse(localStorage.getItem(GAKOA))
+    if (g && g.konfig) {
+      // Lehen gordetako partidek denbora bakarra zuten bi roskoentzat
+      if (!Array.isArray(g.konfig.denborak)) g.konfig.denborak = [g.konfig.denbora || 150, g.konfig.denbora || 150]
+      g.martxan = false
+      return g
+    }
+  } catch (e) { /* ez dago */ }
+  return hasierakoa()
+})()
+let historia = []
+const gorde = () => { try { localStorage.setItem(GAKOA, JSON.stringify(S)) } catch (e) { /* ez dago */ } }
+
+/* ---------------- Soinuak ---------------- */
+let ac = null
+function tonua(f, iraupena, mota = 'sine', bol = .2, noiz = 0, f2 = null) {
+  if (!S.konfig.soinua) return
+  try {
+    ac = ac || new (window.AudioContext || window.webkitAudioContext)()
+    if (ac.state === 'suspended') ac.resume()
+    const t = ac.currentTime + noiz
+    const o = ac.createOscillator(), g = ac.createGain()
+    o.type = mota
+    o.frequency.setValueAtTime(f, t)
+    if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + iraupena)
+    g.gain.setValueAtTime(0.0001, t)
+    g.gain.exponentialRampToValueAtTime(bol, t + .015)
+    g.gain.exponentialRampToValueAtTime(0.0001, t + iraupena)
+    o.connect(g).connect(ac.destination)
+    o.start(t); o.stop(t + iraupena + .05)
+  } catch (e) { /* soinurik gabe */ }
+}
+const SOINUAK = {
+  zuzen: () => { tonua(784, .16, 'triangle', .25); tonua(1175, .3, 'triangle', .25, .11) },
+  oker: () => { tonua(180, .5, 'sawtooth', .14, 0, 110); tonua(140, .5, 'square', .06, .02, 90) },
+  pasa: () => { tonua(660, .14, 'sine', .2, 0, 520); tonua(440, .22, 'sine', .18, .1, 330) },
+  tick: () => tonua(1200, .05, 'square', .05),
+  denbora: () => { tonua(300, .9, 'sawtooth', .16, 0, 120) },
+  hasi: () => { tonua(523, .1, 'triangle', .18); tonua(784, .14, 'triangle', .18, .08) },
+  amaiera: () => [523, 659, 784, 1047, 784, 1047].forEach((f, i) => tonua(f, .28, 'triangle', .22, i * .13)),
+}
+const soinua = (z) => SOINUAK[z]?.()
+
+/* ---------------- Konfigurazioa ---------------- */
+function konfigMarraztu() {
+  $('#izena0').value = S.konfig.izenak[0]
+  $('#izena1').value = S.konfig.izenak[1]
+  $('#soinua').checked = S.konfig.soinua
+  S.konfig.denborak.forEach((d, i) => {
+    $(`#min${i}`).value = Math.floor(d / 60)
+    $(`#seg${i}`).value = d % 60
+  })
+  $('#denborak').innerHTML = '<small>Biei berdina:</small>' + DENBORAK.map((d) =>
+    `<button type="button" data-d="${d}" class="${S.konfig.denborak.every((x) => x === d) ? 'aukeratua' : ''}">${d >= 60 && d % 60 === 0 ? d / 60 + ' min' : Math.floor(d / 60) + ':' + String(d % 60).padStart(2, '0')}</button>`).join('')
+  $('#txipak').innerHTML = LETRA_GUZTIAK.map((l) =>
+    `<button type="button" class="txip ${S.konfig.letrak.includes(l) ? '' : 'kanpoan'}" data-l="${l}">${l}</button>`).join('')
+  $('#jarraitu').classList.toggle('ezkutuan', !(S.roskoak.length === 2 && S.fasea !== 'konfig'))
+}
+function konfigIrakurri() {
+  S.konfig.izenak = [0, 1].map((i) => ($(`#izena${i}`).value.trim() || `${i + 1}. TALDEA`).toUpperCase())
+  S.konfig.soinua = $('#soinua').checked
+  const zenbakia = (s) => Math.min(59, Math.max(0, Math.floor(Number($(s).value)) || 0))
+  S.konfig.denborak = [0, 1].map((i) => zenbakia(`#min${i}`) * 60 + zenbakia(`#seg${i}`))
+}
+$('#denborak').addEventListener('click', (e) => {
+  const d = e.target.closest('button')?.dataset.d
+  if (d) { konfigIrakurri(); S.konfig.denborak = [Number(d), Number(d)]; konfigMarraztu(); gorde() }
+})
+$('#txipak').addEventListener('click', (e) => {
+  const l = e.target.closest('button')?.dataset.l
+  if (!l) return
+  const ls = S.konfig.letrak
+  S.konfig.letrak = ls.includes(l) ? ls.filter((x) => x !== l) : LETRA_GUZTIAK.filter((x) => ls.includes(x) || x === l)
+  konfigMarraztu(); gorde()
+})
+;['#min0', '#seg0', '#min1', '#seg1'].forEach((s) => {
+  $(s).addEventListener('change', () => { konfigIrakurri(); konfigMarraztu(); gorde() })
+  $(s).addEventListener('focus', (e) => e.target.select())
+})
+;['#izena0', '#izena1'].forEach((s) => $(s).addEventListener('focus', (e) => e.target.select()))
+;['#izena0', '#izena1', '#soinua'].forEach((s) => $(s).addEventListener('change', () => { konfigIrakurri(); gorde() }))
+
+$('#hasiPartida').addEventListener('click', () => {
+  konfigIrakurri()
+  if (S.konfig.letrak.length < 3) return alert('Roskoak gutxienez 3 letra behar ditu.')
+  if (S.konfig.denborak.some((d) => d <= 0)) return alert('Rosko bakoitzak gutxienez segundo bat behar du.')
+  if (S.fasea === 'jokoa' && !confirm('Uneko partida ezabatu eta berria hasi?')) return
+  const sortu = (i) => ({
+    letrak: [...S.konfig.letrak],
+    egoerak: S.konfig.letrak.map(() => 'zain'),
+    motak: S.konfig.letrak.map(() => 'hasi'),
+    unekoa: 0, denbora: S.konfig.denborak[i], amaituta: false,
+  })
+  S.roskoak = [sortu(0), sortu(1)]
+  S.txanda = 0; S.ikusi = 0; S.martxan = false; S.fasea = 'jokoa'
+  historia = []
+  gorde()
+  jokoaErakutsi()
+  bannerra('Txanda', S.konfig.izenak[0])
+})
+$('#jarraitu').addEventListener('click', () => {
+  konfigIrakurri(); gorde(); jokoaErakutsi()
+  if (S.fasea === 'amaiera') emaitzakErakutsi(false)
+})
+
+/* ---------------- Jokoa: eraikuntza ---------------- */
+let pantaila = 'konfig'
+function jokoaErakutsi() {
+  pantaila = 'jokoa'
+  $('#konfig').classList.add('ezkutuan')
+  $('#jokoa').classList.remove('ezkutuan')
+  roskoaEraiki()
+  tamainaEgokitu()
+  marraztu()
+}
+function konfigErakutsi() {
+  S.martxan = false; gorde()
+  pantaila = 'konfig'
+  $('#geruza').classList.add('ezkutuan')
+  $('#jokoa').classList.add('ezkutuan')
+  $('#konfig').classList.remove('ezkutuan')
+  konfigMarraztu()
+}
+
+function roskoaEraiki() {
+  const roskoa = $('#roskoa')
+  roskoa.querySelectorAll('.letra').forEach((el) => el.remove())
+  const r = S.roskoak[S.ikusi]
+  const n = r.letrak.length
+  const R = 43
+  const d = Math.min(11.5, (2 * Math.PI * R / n) * .84)
+  roskoa.style.setProperty('--d', d + '%')
+  roskoa.dataset.d = d
+  r.letrak.forEach((l, i) => {
+    const a = (-90 + (360 * i) / n) * Math.PI / 180
+    const el = document.createElement('div')
+    el.className = 'letra'
+    el.dataset.i = i
+    el.style.left = 50 + R * Math.cos(a) + '%'
+    el.style.top = 50 + R * Math.sin(a) + '%'
+    el.textContent = l
+    roskoa.appendChild(el)
+  })
+}
+function tamainaEgokitu() {
+  const erdia = $('#erdia')
+  const S_px = Math.max(240, Math.min(erdia.clientWidth, erdia.clientHeight) - 12)
+  const roskoa = $('#roskoa')
+  roskoa.style.setProperty('--S', S_px + 'px')
+  roskoa.style.setProperty('--letra-px', (S_px * Number(roskoa.dataset.d || 9) / 100 * .56) + 'px')
+}
+window.addEventListener('resize', () => { if (pantaila === 'jokoa') tamainaEgokitu() })
+
+/* ---------------- Jokoa: marrazketa ---------------- */
+const kontatu = (r, e) => r.egoerak.filter((x) => x === e).length
+const segundoak = (r) => Math.ceil(Math.max(0, r.denbora) - 1e-6)
+
+function marraztu() {
+  if (pantaila !== 'jokoa' || S.roskoak.length !== 2) return
+  const r = S.roskoak[S.ikusi]
+  const roskoa = $('#roskoa')
+  roskoa.classList.toggle('geldi', !S.martxan)
+  roskoa.querySelectorAll('.letra').forEach((el) => {
+    const i = Number(el.dataset.i)
+    const e = r.egoerak[i]
+    el.classList.toggle('letra--zuzen', e === 'zuzen')
+    el.classList.toggle('letra--oker', e === 'oker')
+    el.classList.toggle('letra--unekoa', i === r.unekoa && S.ikusi === S.txanda && S.fasea === 'jokoa')
+  })
+
+  $('#zTaldea').textContent = S.konfig.izenak[S.ikusi]
+  $('#zTaldea').style.fontSize = `calc(var(--S) * ${.042 * Math.min(1, 16 / S.konfig.izenak[S.ikusi].length)})`
+  const letra = r.unekoa >= 0 ? r.letrak[r.unekoa] : '★'
+  $('#zLetra').textContent = letra
+  const mota = $('#zMota')
+  mota.classList.toggle('ezkutuan', r.unekoa < 0 || S.fasea !== 'jokoa')
+  if (r.unekoa >= 0) {
+    const badu = r.motak[r.unekoa] === 'badu'
+    mota.textContent = badu ? 'BARNEAN DU' : 'HASTEN DA'
+    mota.classList.toggle('badu', badu)
+  }
+  $('#zZuzenak').textContent = kontatu(r, 'zuzen')
+  $('#zPausa').classList.toggle('ezkutuan', S.martxan || S.fasea !== 'jokoa' || S.roskoak[S.txanda].amaituta)
+
+  const jokoan = S.fasea === 'jokoa' && !S.roskoak[S.txanda].amaituta
+  $('#bHasi').innerHTML = S.martxan ? '❚❚ Gelditu <kbd>␣</kbd>' : '▶ Hasi <kbd>␣</kbd>'
+  ;['#bHasi', '#bZuzen', '#bOker', '#bPasa'].forEach((s) => { $(s).disabled = !jokoan })
+  $('#bDesegin').disabled = historia.length === 0
+  $('#bSoinua').textContent = S.konfig.soinua ? '🔊' : '🔇'
+  marraztuDenbora()
+}
+function marraztuDenbora() {
+  const r = S.roskoak[S.ikusi]
+  const seg = segundoak(r)
+  const erlojua = $('#zDenbora')
+  erlojua.innerHTML = `<span>${seg}</span>`
+  erlojua.classList.toggle('luzea', seg >= 1000)
+  erlojua.classList.toggle('estua', seg <= 10 && seg > 0 && S.ikusi === S.txanda && S.fasea === 'jokoa')
+  S.roskoak.forEach((rr, i) => {
+    const el = $(`#taldea${i}`)
+    el.classList.toggle('aktiboa', i === S.txanda && S.fasea === 'jokoa')
+    el.classList.toggle('klikagarria', S.fasea === 'amaiera' || !S.martxan)
+    el.innerHTML = `<span class="izena">${ihes(S.konfig.izenak[i])}</span>
+      <span class="zenbakiak">
+        <span class="z zuzen" title="Zuzenak">${kontatu(rr, 'zuzen')}</span>
+        <span class="z oker" title="Okerrak">${kontatu(rr, 'oker')}</span>
+        ${rr.amaituta ? '<span class="amaituta">AMAITUTA</span>' : `<span class="z denb" title="Denbora">${segundoak(rr)}</span>`}
+      </span>`
+  })
+}
+const ihes = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]))
+
+function ikusiAldatu(i, animazioa = true) {
+  if (i === S.ikusi) { marraztu(); return }
+  const roskoa = $('#roskoa')
+  if (!animazioa) { S.ikusi = i; roskoaEraiki(); tamainaEgokitu(); marraztu(); return }
+  roskoa.classList.add('aldatzen')
+  setTimeout(() => {
+    S.ikusi = i
+    roskoaEraiki(); tamainaEgokitu(); marraztu()
+    roskoa.classList.remove('aldatzen')
+  }, 320)
+}
+function popEgin(i) {
+  const el = $(`#roskoa .letra[data-i="${i}"]`)
+  if (!el) return
+  el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop')
+  setTimeout(() => el.classList.remove('pop'), 500)
+}
+function bannerra(goikoa, izena) {
+  const b = $('#bannerra')
+  b.innerHTML = `<div class="bannerra__barra"><small>${ihes(goikoa).toUpperCase()}</small><b>${ihes(izena)}</b></div>`
+  b.classList.remove('ezkutuan')
+  clearTimeout(bannerra.t)
+  bannerra.t = setTimeout(() => b.classList.add('ezkutuan'), 2300)
+}
+
+/* ---------------- Jokoa: logika ---------------- */
+function hurrengoa(r, i) {
+  const n = r.egoerak.length
+  for (let k = 1; k <= n; k++) {
+    const j = (((i + k) % n) + n) % n
+    if (r.egoerak[j] === 'zain') return j
+  }
+  return -1
+}
+const argazkia = () => JSON.stringify({ roskoak: S.roskoak, txanda: S.txanda, fasea: S.fasea })
+function historiaGorde() { historia.push(argazkia()); if (historia.length > 80) historia.shift() }
+
+function erantzun(mota) {
+  if (S.fasea !== 'jokoa') return
+  const r = S.roskoak[S.txanda]
+  if (r.amaituta || r.unekoa < 0) return
+  if (S.ikusi !== S.txanda) ikusiAldatu(S.txanda, false)
+  historiaGorde()
+  const i = r.unekoa
+  if (mota !== 'pasa') r.egoerak[i] = mota
+  soinua(mota)
+  popEgin(i)
+  const h = hurrengoa(r, i)
+  if (h === -1) {
+    r.amaituta = true; r.unekoa = -1; S.martxan = false
+    txandaAldatu()
+  } else {
+    r.unekoa = h
+    if (mota !== 'zuzen') txandaAldatu()
+  }
+  gorde(); marraztu()
+}
+
+function txandaAldatu() {
+  const unekoa = S.roskoak[S.txanda]
+  const beste = 1 - S.txanda
+  if (!S.roskoak[beste].amaituta) {
+    S.martxan = false
+    S.txanda = beste
+    setTimeout(() => {
+      ikusiAldatu(beste)
+      bannerra('Txanda', S.konfig.izenak[beste])
+    }, 650)
+  } else if (unekoa.amaituta) {
+    amaiera()
+  }
+  // Bestea amaituta badago eta hau ez, talde honek jarraitzen du.
+}
+
+function denboraAmaitu() {
+  const r = S.roskoak[S.txanda]
+  r.denbora = 0; r.amaituta = true; r.unekoa = -1
+  S.martxan = false
+  soinua('denbora')
+  bannerra('Denbora amaitu da', S.konfig.izenak[S.txanda])
+  setTimeout(() => txandaAldatu(), 1200)
+  gorde(); marraztu()
+}
+
+function hasiGelditu() {
+  if (S.fasea !== 'jokoa' || S.roskoak[S.txanda].amaituta) return
+  if (S.ikusi !== S.txanda) ikusiAldatu(S.txanda, false)
+  S.martxan = !S.martxan
+  azkena = performance.now()
+  if (S.martxan) soinua('hasi')
+  gorde(); marraztu()
+}
+
+function berrikusi(r) {
+  if (r.denbora <= 0) { r.amaituta = true; r.unekoa = -1; return }
+  const zain = r.egoerak.some((e) => e === 'zain')
+  r.amaituta = !zain
+  if (!zain) { r.unekoa = -1; return }
+  if (r.unekoa < 0 || r.egoerak[r.unekoa] !== 'zain') r.unekoa = hurrengoa(r, r.unekoa < 0 ? -1 : r.unekoa)
+}
+function partidaBerrikusi() {
+  S.roskoak.forEach(berrikusi)
+  if (S.roskoak.every((r) => r.amaituta)) {
+    if (S.fasea !== 'amaiera') amaiera()
+    return
+  }
+  if (S.fasea === 'amaiera') { S.fasea = 'jokoa'; $('#geruza').classList.add('ezkutuan') }
+  if (S.roskoak[S.txanda].amaituta) S.txanda = 1 - S.txanda
+}
+
+function desegin() {
+  const h = historia.pop()
+  if (!h) return
+  const aurrekoa = JSON.parse(h)
+  const denborak = S.roskoak.map((r) => r.denbora)
+  S.roskoak = aurrekoa.roskoak
+  S.roskoak.forEach((r, i) => { r.denbora = denborak[i] })
+  S.txanda = aurrekoa.txanda
+  S.fasea = aurrekoa.fasea
+  S.martxan = false
+  partidaBerrikusi()
+  $('#geruza').classList.toggle('ezkutuan', S.fasea !== 'amaiera')
+  ikusiAldatu(S.txanda, false)
+  gorde(); marraztu()
+}
+
+function amaiera() {
+  S.fasea = 'amaiera'; S.martxan = false
+  gorde(); marraztu()
+  setTimeout(() => emaitzakErakutsi(true), 900)
+}
+function emaitzakErakutsi(ospatu) {
+  const datuak = S.roskoak.map((r, i) => ({
+    i, izena: S.konfig.izenak[i], zu: kontatu(r, 'zuzen'), ok: kontatu(r, 'oker'), ga: kontatu(r, 'zain'),
+  }))
+  const [a, b] = datuak
+  let irabazlea = -1
+  if (a.zu !== b.zu) irabazlea = a.zu > b.zu ? 0 : 1
+  else if (a.ok !== b.ok) irabazlea = a.ok < b.ok ? 0 : 1
+  const izenburua = irabazlea < 0 ? 'Berdinketa!' : datuak[irabazlea].izena
+  $('#geruza').innerHTML = `<div class="emaitzak">
+      <small>${irabazlea < 0 ? 'EMAITZA' : 'IRABAZLEA'}</small>
+      <h2>${ihes(izenburua)}</h2>
+      <div class="taula">${datuak.map((d) => `
+        <div class="emaitza ${d.i === irabazlea ? 'irabazlea' : ''}">
+          <div class="izena">${d.i === irabazlea ? '🏆 ' : ''}${ihes(d.izena)}</div>
+          <div class="zenb"><span class="zu">✓ ${d.zu}</span><span class="ok">✗ ${d.ok}</span><span class="ga">${d.ga} erantzun gabe</span></div>
+        </div>`).join('')}
+      </div>
+      <div class="botoi-nagusiak">
+        <button class="botoi-handia bigarrena" id="eIkusi">Roskoak ikusi</button>
+        <button class="botoi-handia" id="eBerria">Partida berria</button>
+      </div>
+    </div>`
+  $('#geruza').classList.remove('ezkutuan')
+  $('#eIkusi').onclick = () => $('#geruza').classList.add('ezkutuan')
+  $('#eBerria').onclick = () => konfigErakutsi()
+  if (ospatu) { soinua('amaiera'); konfetia() }
+}
+function konfetia() {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  const koloreak = ['#ffd23f', '#34c759', '#f04444', '#4fa3ff', '#ffffff']
+  for (let k = 0; k < 90; k++) {
+    const el = document.createElement('div')
+    el.className = 'konfeti'
+    el.style.left = Math.random() * 100 + 'vw'
+    el.style.background = koloreak[k % koloreak.length]
+    el.style.animationDuration = 2.5 + Math.random() * 2.5 + 's'
+    el.style.animationDelay = Math.random() * .8 + 's'
+    document.body.appendChild(el)
+    setTimeout(() => el.remove(), 6000)
+  }
+}
+
+/* ---------------- Erlojua ---------------- */
+let azkena = performance.now()
+let azkenSeg = null
+setInterval(() => {
+  const orain = performance.now()
+  const dt = (orain - azkena) / 1000
+  azkena = orain
+  if (!S.martxan || S.fasea !== 'jokoa' || pantaila !== 'jokoa') return
+  const r = S.roskoak[S.txanda]
+  r.denbora = Math.max(0, r.denbora - dt)
+  const seg = segundoak(r)
+  if (seg !== azkenSeg) {
+    azkenSeg = seg
+    if (seg <= 10 && seg > 0) soinua('tick')
+    gorde()
+  }
+  if (r.denbora <= 0) denboraAmaitu()
+  else marraztuDenbora()
+}, 100)
+
+/* ---------------- Ekintzak ---------------- */
+$('#bHasi').onclick = hasiGelditu
+$('#zPausa').onclick = hasiGelditu
+$('#bZuzen').onclick = () => erantzun('zuzen')
+$('#bOker').onclick = () => erantzun('oker')
+$('#bPasa').onclick = () => erantzun('pasa')
+$('#bDesegin').onclick = desegin
+$('#bSoinua').onclick = () => { S.konfig.soinua = !S.konfig.soinua; gorde(); marraztu() }
+$('#bPantaila').onclick = pantailaOsoa
+$('#bMenua').onclick = konfigErakutsi
+$('#zMota').onclick = () => {
+  const r = S.roskoak[S.ikusi]
+  if (r.unekoa < 0) return
+  r.motak[r.unekoa] = r.motak[r.unekoa] === 'badu' ? 'hasi' : 'badu'
+  gorde(); marraztu()
+}
+;[0, 1].forEach((i) => {
+  $(`#taldea${i}`).onclick = () => { if (S.fasea === 'amaiera' || !S.martxan) ikusiAldatu(i) }
+})
+// Letra bat sakatuta (erlojua geldituta): zain → zuzen → oker → zain
+$('#roskoa').addEventListener('click', (e) => {
+  const el = e.target.closest('.letra')
+  if (!el || S.martxan) return
+  const r = S.roskoak[S.ikusi]
+  const i = Number(el.dataset.i)
+  historiaGorde()
+  const hurrena = { zain: 'zuzen', zuzen: 'oker', oker: 'zain' }
+  r.egoerak[i] = hurrena[r.egoerak[i]]
+  popEgin(i)
+  partidaBerrikusi()
+  if (S.ikusi !== S.txanda && S.fasea === 'jokoa') ikusiAldatu(S.txanda)
+  gorde(); marraztu()
+})
+
+function pantailaOsoa() {
+  if (document.fullscreenElement) document.exitFullscreen?.()
+  else document.documentElement.requestFullscreen?.().catch(() => {})
+}
+// Saguarekin sakatutako botoiak fokua ez gordetzeko (zuriuneak botoia berriz ez sakatzeko)
+document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) b.blur() })
+document.addEventListener('fullscreenchange', () => setTimeout(tamainaEgokitu, 100))
+
+document.addEventListener('keydown', (e) => {
+  if (pantaila !== 'jokoa' || e.metaKey || e.ctrlKey || e.altKey) return
+  if (e.target.closest('input')) return
+  const k = e.key.toLowerCase()
+  if (k === ' ' || e.code === 'Space') { e.preventDefault(); if (!e.repeat) hasiGelditu(); return }
+  if (e.repeat) return
+  if (k === 'z') erantzun('zuzen')
+  else if (k === 'x') erantzun('oker')
+  else if (k === 'c') erantzun('pasa')
+  else if (k === 'd' || k === 'backspace') { e.preventDefault(); desegin() }
+  else if (k === 'f') pantailaOsoa()
+  else if (k === 'escape' && !$('#geruza').classList.contains('ezkutuan')) $('#geruza').classList.add('ezkutuan')
+})
+
+konfigMarraztu()
+</script>
+</body>
+</html>
